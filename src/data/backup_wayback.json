@@ -8,7 +8,7 @@
    "grupo": "tseDados",
    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/perfil_comparecimento_abstencao/perfil_comparecimento_abstencao_2026.zip",
    "primeira": "20261105181603",
-   "ultima": "20261114040055",
+   "ultima": "20261130041335",
    "pedido_hoje": null,
    "situacao": "ok",
    "versoes": [
@@ -34,6 +34,18 @@
      "comp_1t": 125276442,
      "comp_2t": 128237676,
      "conferida": true
+    },
+    {
+     "ts": "20261130041335",
+     "bytes": 450496711,
+     "sha256": "ff7d7fba60ddbf7faa1ee5b9324981fa844968f2441c5738354d14b1750ac0fd",
+     "sha1_b32": "DJKWCBVOIYN2PDYY5X4SEWE22BMTG7CG",
+     "gerado_tse": "27/11/2026 13:50:18",
+     "linhas": 22121816,
+     "turnos": "1+2",
+     "comp_1t": 125276432,
+     "comp_2t": 128237640,
+     "conferida": true
     }
    ],
    "incompleta": {
@@ -46,8 +58,17 @@
    "grupo": "tseDados",
    "url": "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026",
    "primeira": "20261026165850",
-   "ultima": "20261116015927",
+   "ultima": "20261130041231",
    "pedido_hoje": null,
+   "situacao": "ok"
+  },
+  {
+   "id": "perfil2026recurso",
+   "grupo": "tseDados",
+   "url": "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026/resource/187e66a6-9515-4726-a1d0-93e6e968741c",
+   "primeira": "20261130041249",
+   "ultima": "20261130041249",
+   "pedido_hoje": "success",
    "situacao": "ok"
   },
   {
@@ -445,5 +466,6 @@
    "situacao": "ok",
    "nota": "Captura conferida em 19/11/2026 (art. 8º lido no texto arquivado). Cópia local com SHA-256 2f8633e0…f12d."
   }
- ]
+ ],
+ "terceira_versao_conferida_em_utc": "2026-11-30T04:25:00Z"
 }

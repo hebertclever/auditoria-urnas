@@ -93,19 +93,19 @@ export default async function BackupPage({ params }: PageProps<"/[lang]/backup">
         </ol>
       </Section>
 
-      {/* AS DUAS VERSÕES */}
+      {/* AS VERSÕES DO MESMO ARQUIVO */}
       <Section id="duas-versoes" className="border-t border-line">
         <Reveal>
           <Eyebrow tone="rose">{L(b.versoes.eyebrow)}</Eyebrow>
           <Heading className="mt-3 max-w-4xl">{L(b.versoes.title)}</Heading>
           <Lead className="mt-5 max-w-3xl">{L(b.versoes.lead)}</Lead>
         </Reveal>
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className={cn("mt-8 grid gap-4", versoes.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
           {versoes.map((v, i) => {
             const nova = i === versoes.length - 1;
             const linhas: [string, string][] = [
               [L(b.versoes.rotulos.gerado), v.gerado_tse ?? "—"],
-              [L(b.versoes.rotulos.captura), dataCaptura(v.ts, lang)],
+              [L(b.versoes.rotulos.captura), v.conferida ? dataCaptura(v.ts, lang) : L(b.versoes.rotulos.capturaPendente)],
               [L(b.versoes.rotulos.tamanho), `${mb(v.bytes)} · ${fmt(v.bytes)} bytes`],
               [L(b.versoes.rotulos.linhas), v.linhas ? fmt(v.linhas) : "—"],
             ];
@@ -113,9 +113,9 @@ export default async function BackupPage({ params }: PageProps<"/[lang]/backup">
               <Reveal key={v.ts} delay={i * 0.06}>
                 <div className={cn("flex h-full flex-col rounded-3xl border p-5 sm:p-7", nova ? "border-rose/40 bg-rose-soft" : "border-line bg-bg-elev")}>
                   <p className={cn("font-mono text-[0.7rem] font-semibold uppercase tracking-[0.16em]", nova ? "text-rose" : "text-fg-3")}>
-                    {L(nova ? b.versoes.rotulos.depois : b.versoes.rotulos.antes)}
+                    {L(b.versoes.rotulos.versao[Math.min(i, b.versoes.rotulos.versao.length - 1)])}
                   </p>
-                  <p className={cn("display tabular mt-3 text-[clamp(2rem,6vw,3rem)] font-semibold", nova ? "text-rose" : "text-fg")}>{v.comp_1t ? fmt(v.comp_1t) : "—"}</p>
+                  <p className={cn("display tabular mt-3 font-semibold", versoes.length > 2 ? "text-[clamp(1.7rem,3vw,2.2rem)]" : "text-[clamp(2rem,6vw,3rem)]", nova ? "text-rose" : "text-fg")}>{v.comp_1t ? fmt(v.comp_1t) : "—"}</p>
                   <p className="text-sm text-fg-2">{L(b.versoes.rotulos.comp1)}</p>
                   {v.comp_2t && (
                     <p className="mt-2 text-sm text-fg-2">
@@ -134,17 +134,23 @@ export default async function BackupPage({ params }: PageProps<"/[lang]/backup">
                       <dd className="mt-1 break-all font-mono text-[0.72rem] leading-relaxed text-fg">{v.sha256}</dd>
                     </div>
                   </dl>
-                  <p className="mt-4 flex items-start gap-2 text-xs text-teal">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /> {L(b.versoes.rotulos.conferida)}
-                  </p>
-                  <a
-                    href={waybackUrl(v.ts, zip.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-5 text-sm font-semibold text-bg transition hover:opacity-90"
-                  >
-                    {L(b.versoes.rotulos.abrir)} <ExternalLink className="h-4 w-4" />
-                  </a>
+                  {v.conferida ? (
+                    <>
+                      <p className="mt-4 flex items-start gap-2 text-xs text-teal">
+                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /> {L(b.versoes.rotulos.conferida)}
+                      </p>
+                      <a
+                        href={waybackUrl(v.ts, zip.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-5 text-sm font-semibold text-bg transition hover:opacity-90"
+                      >
+                        {L(b.versoes.rotulos.abrir)} <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </>
+                  ) : (
+                    <p className="mt-4 text-xs leading-relaxed text-amber">{L(b.versoes.rotulos.soLocal)}</p>
+                  )}
                 </div>
               </Reveal>
             );
@@ -154,10 +160,17 @@ export default async function BackupPage({ params }: PageProps<"/[lang]/backup">
           <Callout tone="amber">
             <p className="text-[1.02rem] text-fg">{L(b.versoes.diferenca)}</p>
           </Callout>
-          <Callout tone="rose">
-            <p className="text-[1.02rem] text-fg">{L(b.versoes.pergunta)}</p>
+          <Callout tone="amber">
+            <p className="text-[1.02rem] text-fg">{L(b.versoes.diferenca3)}</p>
           </Callout>
         </div>
+        <Callout tone="neutral" className="mt-4">
+          <p className="text-[1.02rem] text-fg">{L(b.versoes.origem)}</p>
+        </Callout>
+        <Callout tone="rose" className="mt-4">
+          <p className="text-[1.02rem] text-fg">{L(b.versoes.pergunta)}</p>
+        </Callout>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-fg-3">{L(b.versoes.pagina)}</p>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-fg-3">{L(b.versoes.incompleta)}</p>
         <Link
           href={href(lang, "/parlamentar/")}
