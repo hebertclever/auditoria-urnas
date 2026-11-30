@@ -19,6 +19,26 @@ const SRC: Record<string, { tier: Tier; url: string }[]> = {
     { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
   ],
   "centenarios-mundo": [{ tier: "T2", url: "https://www.nippon.com/en/japan-data/h01786/" }],
+  sorteio: [
+    { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },
+    { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
+    { tier: "T0", url: "https://datasus.saude.gov.br/transferencia-de-arquivos/" },
+  ],
+  rastro: [
+    { tier: "T0", url: "https://cdn.tse.jus.br/estatistica/sead/odsele/perfil_eleitorado/perfil_eleitorado_2026.zip" },
+    { tier: "T0", url: "https://dadosabertos.inss.gov.br/dataset/beneficios-mantidos-plano-de-dados-abertos-jun-2023-a-dez-2027" },
+    { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
+    { tier: "T0", url: "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados" },
+  ],
+  lupa: [
+    { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },
+    { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
+    { tier: "T0", url: "https://datasus.saude.gov.br/transferencia-de-arquivos/" },
+  ],
+  alemanha: [
+    { tier: "T0", url: "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/EN/2009/03/cs20090303_2bvc000307en.html" },
+    { tier: "T0", url: "https://web.archive.org/web/20261027174519/https://www.planalto.gov.br/ccivil_03/leis/l9504.htm" },
+  ],
   "quem-paga": [
     { tier: "T0", url: "https://dadosabertos.inss.gov.br/dataset/beneficios-mantidos-plano-de-dados-abertos-jun-2023-a-dez-2027" },
     { tier: "T0", url: "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados" },

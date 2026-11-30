@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Landmark, ScrollText, Vote } from "lucide-react";
+import { ArrowRight, Landmark, Lock, ScrollText, Search, UserCheck, Vote } from "lucide-react";
 import { useFmt, useLang } from "@/i18n/context";
 import { href } from "@/i18n/routes";
-import { centenarios, deltaPorFaixa2026, historicoInversao, inss, perfilEleitorado } from "@/data/cadastro";
+import { centenarios, deltaPorFaixa2026, historicoInversao, inss, limpeza, perfilEleitorado, saltoResumo } from "@/data/cadastro";
+import { chance } from "@/data/chance";
+import { comparacoes } from "@/data/comparacoes";
+import { BilhetesMega, Grade100, Legenda } from "@/components/shared/chance-visuals";
 import { cn } from "@/lib/utils";
 
 export type VisualProps = { active: boolean; tech: boolean };
@@ -586,15 +589,117 @@ function Fecho() {
   );
 }
 
+/* ---------- 4b. Sorteio: de cada 100 nomes, no máximo 42 podem estar vivos ---------- */
+function Sorteio() {
+  const { dict } = useLang();
+  const c = dict.home.chance.vivos;
+  return (
+    <div className="w-full max-w-[340px]">
+      <Grade100 n={chance.vivosEm100} label={c.title} className="mx-auto max-w-[15rem]" />
+      <Legenda className="mt-4" itens={[{ cor: "bg-teal", texto: c.on }, { cor: "bg-amber", texto: c.off }]} />
+      <BilhetesMega n={chance.megaSeguidas} label={c.mega} className="mt-4" />
+    </div>
+  );
+}
+
+/* ---------- 5e. Rastro: sem digital, sem benefício, fora do Censo ---------- */
+function Rastro() {
+  const { lang } = useLang();
+  const pt = lang === "pt";
+  const itens = [
+    { n: 100 - chance.comDigitalEm100, t: pt ? "sem digital" : "no fingerprint" },
+    { n: chance.semBeneficioEm100, t: pt ? "sem benefício do INSS" : "no INSS benefit" },
+    { n: chance.foraDoCensoEm100, t: pt ? "fora do Censo" : "missing from the Census" },
+  ];
+  return (
+    <div className="w-full max-w-[440px]">
+      <div className="grid grid-cols-3 gap-3">
+        {itens.map((it) => (
+          <div key={it.t} className="rounded-xl border border-line bg-bg-elev p-3">
+            <Grade100 n={100 - it.n} label={`${it.n} ${it.t}`} className="gap-[3px]" />
+            <p className="display mt-2 text-center text-2xl font-semibold text-amber">{it.n}</p>
+            <p className="text-center font-mono text-[0.6rem] uppercase leading-tight tracking-wider text-fg-3">{it.t}</p>
+          </div>
+        ))}
+      </div>
+      <Caption>{pt ? "de cada 100 nomes de centenários na lista do TSE" : "of every 100 centenarian names on the TSE's list"}</Caption>
+    </div>
+  );
+}
+
+/* ---------- 5f. Lupa: os centenários e os números maiores acima dos 70 ---------- */
+function Lupa() {
+  const { lang } = useLang();
+  const { fmt } = useFmt();
+  const pt = lang === "pt";
+  const rows = [
+    { v: centenarios.tse2026Aptos100, l: pt ? "centenários na lista (2026)" : "centenarians on the list (2026)", lupa: true },
+    { v: comparacoes.fantasmas90.numero, l: pt ? "títulos de 90+ além dos vivos (2022)" : "registrations aged 90+ beyond the living (2022)", lupa: false },
+    { v: limpeza.gapAnual, l: pt ? "mortes de eleitores sem baixa num ano (2022)" : "voter deaths without removal in one year (2022)", lupa: false },
+    { v: saltoResumo["2026"].delta70_abs, l: pt ? "eleitores de 70+ a mais no 2º turno (2026)" : "more voters aged 70+ in the runoff (2026)", lupa: false },
+  ];
+  const max = Math.max(...rows.map((r) => r.v));
+  return (
+    <div className="w-full max-w-[440px] space-y-3.5">
+      {rows.map((r, i) => (
+        <div key={i}>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="flex items-center gap-1.5 text-xs text-fg-2">
+              {r.lupa && <Search className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden />}
+              {r.l}
+            </span>
+            <span className={cn("shrink-0 font-mono text-sm font-semibold tabular", r.lupa ? "text-teal" : "text-amber")}>{fmt(r.v)}</span>
+          </div>
+          <div className="mt-1 h-4 overflow-hidden rounded bg-bg-sunk">
+            <motion.div
+              className={cn("h-full rounded", r.lupa ? "bg-teal" : "bg-amber")}
+              initial={{ width: 0 }} animate={{ width: `${(r.v / max) * 100}%` }} transition={{ duration: 0.8, delay: i * 0.12, ease }}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- 14b. Alemanha × Brasil: quem consegue conferir ---------- */
+function Alemanha() {
+  const { lang } = useLang();
+  const pt = lang === "pt";
+  return (
+    <div className="w-full max-w-[420px] space-y-3">
+      <motion.div className="rounded-2xl border border-teal/30 bg-teal-soft p-4" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+        <p className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-widest text-teal">
+          <UserCheck className="h-3.5 w-3.5" aria-hidden />
+          {pt ? "Alemanha · Tribunal Constitucional · 2009" : "Germany · Constitutional Court · 2009"}
+        </p>
+        <p className="display mt-1.5 text-2xl font-semibold text-teal">{pt ? "o cidadão confere" : "the citizen checks"}</p>
+        <p className="mt-1 text-xs leading-relaxed text-fg-2">{pt ? "“de forma confiável e sem conhecimento técnico especial”" : "“reliably and without special expert knowledge”"}</p>
+      </motion.div>
+      <motion.div className="rounded-2xl border border-rose/30 bg-rose-soft p-4" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.5, ease }}>
+        <p className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-widest text-rose">
+          <Lock className="h-3.5 w-3.5" aria-hidden />
+          {pt ? "Brasil · hoje" : "Brazil · today"}
+        </p>
+        <p className="display mt-1.5 text-2xl font-semibold text-rose">{pt ? "nem especialistas conferem por conta própria" : "not even specialists can check on their own"}</p>
+        <p className="mt-1 text-xs leading-relaxed text-fg-2">{pt ? "o código-fonte só é mostrado dentro do TSE, a fiscais credenciados" : "the source code is shown only inside the TSE, to accredited inspectors"}</p>
+      </motion.div>
+    </div>
+  );
+}
+
 export const visuals: Record<string, (p: VisualProps) => React.ReactNode> = {
   capa: Capa,
   pergunta: Pergunta,
   "centenarios-choque": Centenarios,
   "centenarios-razao": RoomRatio,
+  sorteio: Sorteio,
   "centenarios-mundo": CountryBars,
   lei: LeiTroca,
   "quem-paga": PayrollBars,
   biometria: BioBars,
+  rastro: Rastro,
+  lupa: Lupa,
   inversao: AgeInversion,
   historico: History,
   capacidade: CapacityGrid,
@@ -605,6 +710,7 @@ export const visuals: Record<string, (p: VisualProps) => React.ReactNode> = {
   gaps: GapsDensity,
   moedas: Coins,
   banco: Bank,
+  alemanha: Alemanha,
   naoprovamos: Limits,
   fecho: Fecho,
 };
