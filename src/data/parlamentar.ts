@@ -129,7 +129,7 @@ export const parlamentar = {
       { pt: "Reproduzir os números com a assessoria técnica (dados públicos).", en: "Reproduce the numbers with technical staff (public data)." },
       { pt: "Protocolar o pedido do cruzamento óbitos × comparecimento.", en: "File the deaths × turnout cross-check request." },
       { pt: "Pedir a série de cancelamentos por óbito e o status da integração SIRC.", en: "Request the death-cancellation series and SIRC integration status." },
-      { pt: "Pedir ao TSE quem são os 1,3 milhão de idosos a mais no 2º turno de 2026 (quantos com biometria) e por que o arquivo do 1º turno foi republicado com números diferentes.", en: "Ask the TSE who the 1.3 million additional elderly voters in the 2026 runoff are (how many with biometrics) and why the first-round file was republished with different numbers." },
+      { pt: "Pedir ao TSE quem são os 1,3 milhão de idosos a mais no 2º turno de 2026 (quantos com biometria) e por que o arquivo de comparecimento foi republicado duas vezes, sem nota, com números diferentes nos dois turnos.", en: "Ask the TSE who the 1.3 million additional elderly voters in the 2026 runoff are (how many with biometrics) and why the turnout file was republished twice, with no note, with different numbers in both rounds." },
       { pt: "Convocar audiência pública com IBGE, Saúde e TSE.", en: "Call a public hearing with IBGE, Health and the TSE." },
       { pt: "Representar ao TCU sobre a gestão do cadastro.", en: "Represent to the Audit Court on registry management." },
       { pt: "Contratar perícia independente do kit de verificação já público.", en: "Commission an independent audit of the already-public verification kit." },

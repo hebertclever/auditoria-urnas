@@ -130,7 +130,7 @@ const pt = {
       },
       {
         t: "Nenhum país do mundo",
-        b: "O Japão, líder mundial em longevidade, tem 88 centenários por 100 mil habitantes. O Censo brasileiro tem 18,6 — esperado para o nível de saúde do país. Mas o cadastro do TSE equivale a 147 por 100 mil: quase o dobro do país mais longevo do mundo. Comparando idoso com idoso — centenários em cada mil pessoas de 80 anos ou mais —, a distância cresce: Japão 8,4; Censo do Brasil 8,2; lista do TSE 54 — seis vezes e meia.",
+        b: "O Japão, líder mundial em longevidade, tem 88 centenários por 100 mil habitantes. O Censo brasileiro tem 18,6 — esperado para o nível de saúde do país. Mas o cadastro do TSE equivale a 147 por 100 mil: 67% acima do país mais longevo do mundo — e acima de todos os sete países comparados (Alemanha 21, Reino Unido 24, EUA 35, Espanha 37, Itália 40, França 54). Comparando idoso com idoso — centenários em cada mil pessoas de 80 anos ou mais —, a distância cresce: Japão 8,4; Censo do Brasil 8,2; lista do TSE 54 — seis vezes e meia.",
       },
     ],
     anim: {
@@ -146,7 +146,7 @@ const pt = {
     },
     chart: {
       title: "Centenários por 100 mil habitantes",
-      note: "Fontes: contagens oficiais de cada país (Japão: Min. Saúde; EUA: Census Bureau; França: INSEE; Itália: ISTAT), IBGE Censo 2022 e TSE perfil de comparecimento 2026.",
+      note: "Fontes: dado oficial mais recente de cada país (Japão: Min. da Saúde, set/2026; França: INSEE, jan/2026; Itália: ISTAT, jan/2025; Espanha: INE, jan/2026; EUA: Census Bureau, jul/2025; Reino Unido: ONS, 2025; Alemanha: Eurostat/Destatis, jan/2025), IBGE Censo 2022 e TSE perfil de comparecimento 2026.",
     },
     stats: {
       fantasma: "dos centenários do cadastro não correspondem a pessoas que o Censo encontrou vivas",
@@ -171,7 +171,7 @@ const pt = {
       "Censo 2022: SIDRA tabela 9514, grupo “100 anos ou mais”, soma dos 5.570 municípios.",
       "TSE: “Comparecimento e abstenção por perfil do eleitorado” 2026 (1º turno), campo aptos, faixa 100+, total nacional.",
       "Óbitos: DATASUS/SIM 2020–2024, arquivos nacionais, campo IDADE com código 5 (100 anos ou mais; o código 999, idade ignorada, não entra); média de 12.691 mortes de centenários por ano.",
-      "Internacional: contagens oficiais de cada país (Japão: Min. Saúde set/2026, 107.677/123M = 88/100k; EUA: Census Bureau; França: INSEE; Itália: ISTAT). Brasil Censo = 37.814 ÷ 203 milhões; Brasil TSE = 297.977 ÷ 203 milhões.",
+      "Internacional: dado oficial mais recente de cada país, lido na fonte em 30/11/2026 — Japão: Ministério da Saúde, 15/09/2026, 107.677 centenários, 87,5 por 100 mil (taxa oficial); França: INSEE, 01/01/2026 (provisório), 37.000 ÷ 69,08 milhões = 53,6; Itália: ISTAT, 01/01/2025, 23.548 ÷ 58,94 milhões = 40,0; Espanha: INE, 01/01/2026, 18.164 ÷ 49,62 milhões = 36,6; EUA: Census Bureau, estimativa de 01/07/2025, 119.182 ÷ 341,78 milhões = 34,9 (o Censo de 2020 contou 80.139, ou 24,2); Reino Unido: ONS, meados de 2025, 16.400 centenários, 23,7 (taxa oficial); Alemanha: Eurostat/Destatis, 01/01/2025, 17.901 ÷ 83,58 milhões = 21,4. Brasil Censo = 37.814 ÷ 203 milhões; Brasil TSE = 297.977 ÷ 203 milhões.",
       "INSS: benefícios mantidos ativos em set/2026 (dados abertos, 42,5 milhões de registros), idade exata de quem recebe em 06/10/2026: 72.501 benefícios de pessoas com 100 anos ou mais. Benefício não é pessoa — alguém pode receber dois —, o que só aumenta a distância para o TSE.",
       "Biometria: “Perfil do eleitorado” 2022 e 2026 do TSE, colunas QT_ELEITORES e QT_ELEITORES_BIOMETRIA, 27 UFs. O ZIP traz o arquivo BRASIL e um por UF com as mesmas linhas: some um ou outro, nunca os dois.",
       "Idoso com idoso: Japão 107.677 centenários ÷ 12,88 milhões de pessoas de 80+ (Agência de Estatística do Japão, Statistical Topics No. 149, tabela 1, estimativa de 15/09/2026) = 8,4 por mil; Brasil Censo 2022: 37.814 ÷ 4.586.954 = 8,2; TSE 2026: 297.977 ÷ 5.508.439 aptos de 80+ = 54,1.",
@@ -509,7 +509,7 @@ const en: typeof pt = {
       },
       {
         t: "No country on Earth",
-        b: "Japan, the world leader in longevity, has 88 centenarians per 100,000 inhabitants. Brazil's Census figure is 18.6 — expected for the country's health profile. But the TSE registry amounts to 147 per 100,000: nearly double the most long-lived country on Earth. Comparing elderly with elderly — centenarians per thousand people aged 80 or over —, the gap widens: Japan 8.4; Brazil Census 8.2; TSE list 54 — six and a half times.",
+        b: "Japan, the world leader in longevity, has 88 centenarians per 100,000 inhabitants. Brazil's Census figure is 18.6 — expected for the country's health profile. But the TSE registry amounts to 147 per 100,000: 67% above the most long-lived country on Earth — and above all seven countries compared (Germany 21, United Kingdom 24, USA 35, Spain 37, Italy 40, France 54). Comparing elderly with elderly — centenarians per thousand people aged 80 or over —, the gap widens: Japan 8.4; Brazil Census 8.2; TSE list 54 — six and a half times.",
       },
     ],
     anim: {
@@ -525,7 +525,7 @@ const en: typeof pt = {
     },
     chart: {
       title: "Centenarians per 100,000 inhabitants",
-      note: "Sources: official country counts (Japan: Min. of Health; USA: Census Bureau; France: INSEE; Italy: ISTAT), IBGE 2022 Census and TSE 2026 turnout profile.",
+      note: "Sources: each country's latest official figure (Japan: Min. of Health, Sep 2026; France: INSEE, Jan 2026; Italy: ISTAT, Jan 2025; Spain: INE, Jan 2026; USA: Census Bureau, Jul 2025; UK: ONS, 2025; Germany: Eurostat/Destatis, Jan 2025), IBGE 2022 Census and TSE 2026 turnout profile.",
     },
     stats: {
       fantasma: "of the centenarians in the registry do not match people the Census found alive",
@@ -550,7 +550,7 @@ const en: typeof pt = {
       "2022 Census: SIDRA table 9514, group “100 years and over”, sum of 5,570 municipalities.",
       "TSE: “Turnout and abstention by voter profile” 2026 (round 1), registered-voters field, 100+ group, national total.",
       "Deaths: DATASUS/SIM 2020–2024, national files, IDADE field with unit code 5 (100 years or more; code 999, unknown age, is excluded); an average of 12,691 centenarian deaths per year.",
-      "International: official counts by country (Japan: Min. of Health Sep 2026, 107,677/123M = 88 per 100k; USA: Census Bureau; France: INSEE; Italy: ISTAT). Brazil Census = 37,814 ÷ 203 million; Brazil TSE = 297,977 ÷ 203 million.",
+      "International: each country's latest official figure, read at the source on 30 Nov 2026 — Japan: Ministry of Health, 15 Sep 2026, 107,677 centenarians, 87.5 per 100,000 (official rate); France: INSEE, 1 Jan 2026 (provisional), 37,000 ÷ 69.08 million = 53.6; Italy: ISTAT, 1 Jan 2025, 23,548 ÷ 58.94 million = 40.0; Spain: INE, 1 Jan 2026, 18,164 ÷ 49.62 million = 36.6; USA: Census Bureau, estimate for 1 Jul 2025, 119,182 ÷ 341.78 million = 34.9 (the 2020 Census counted 80,139, or 24.2); United Kingdom: ONS, mid-2025, 16,400 centenarians, 23.7 (official rate); Germany: Eurostat/Destatis, 1 Jan 2025, 17,901 ÷ 83.58 million = 21.4. Brazil Census = 37,814 ÷ 203 million; Brazil TSE = 297,977 ÷ 203 million.",
       "INSS: benefits active in Sep 2026 (open data, 42.5 million records), exact age of the recipient on 6 Oct 2026: 72,501 benefits of people aged 100 or over. A benefit is not a person — someone may receive two — which only widens the gap to the TSE.",
       "Biometrics: TSE “Voter profile” 2022 and 2026, columns QT_ELEITORES and QT_ELEITORES_BIOMETRIA, 27 states. The ZIP holds the BRASIL file and one per state with the same rows: sum one or the other, never both.",
       "Elderly with elderly: Japan 107,677 centenarians ÷ 12.88 million people aged 80+ (Statistics Bureau of Japan, Statistical Topics No. 149, table 1, estimate of 15 Sep 2026) = 8.4 per thousand; Brazil 2022 Census: 37,814 ÷ 4,586,954 = 8.2; TSE 2026: 297,977 ÷ 5,508,439 registered aged 80+ = 54.1.",

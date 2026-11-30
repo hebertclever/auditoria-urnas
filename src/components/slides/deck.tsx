@@ -18,7 +18,15 @@ const SRC: Record<string, { tier: Tier; url: string }[]> = {
     { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },
     { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
   ],
-  "centenarios-mundo": [{ tier: "T2", url: "https://www.nippon.com/en/japan-data/h01786/" }],
+  "centenarios-mundo": [
+    { tier: "T0", url: "https://www.mhlw.go.jp/stf/houdou/newpage_002341.html" },
+    { tier: "T0", url: "https://www.insee.fr/fr/statistiques/8721185?sommaire=8721209" },
+    { tier: "T0", url: "https://www.istat.it/comunicato-stampa/i-centenari-in-italia-al-1-gennaio-2025/" },
+    { tier: "T0", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=56934" },
+    { tier: "T0", url: "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv" },
+    { tier: "T0", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/ageing/bulletins/estimatesoftheveryoldincludingcentenarians/2002to2025" },
+    { tier: "T0", url: "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table?lang=en" },
+  ],
   sorteio: [
     { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },
     { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
@@ -29,6 +37,12 @@ const SRC: Record<string, { tier: Tier; url: string }[]> = {
     { tier: "T0", url: "https://dadosabertos.inss.gov.br/dataset/beneficios-mantidos-plano-de-dados-abertos-jun-2023-a-dez-2027" },
     { tier: "T0", url: "https://sidra.ibge.gov.br/tabela/9514" },
     { tier: "T0", url: "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados" },
+  ],
+  "digital-lei": [
+    { tier: "T0", url: "https://web.archive.org/web/20261123155701/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15077.htm" },
+    { tier: "T0", url: "https://web.archive.org/web/20261124072741/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12561.htm" },
+    { tier: "T0", url: "https://web.archive.org/web/20260926184747/https://www.tre-pr.jus.br/comunicacao/noticias/2026/Setembro/comparecimento-as-urnas-vale-como-prova-de-vida-para-o-inss" },
+    { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },
   ],
   lupa: [
     { tier: "T0", url: "https://dadosabertos.tse.jus.br/dataset/comparecimento-e-abstencao-2026" },

@@ -4,6 +4,7 @@ import { ExternalLink, TrendingUp } from "lucide-react";
 import { BarChart, type Bar } from "@/components/charts/bar-chart";
 import { prova } from "@/data/prova";
 import { deltaPorFaixa2026, salto, saltoResumo, FAIXAS_IDOSOS } from "@/data/cadastro";
+import { backupItens, waybackUrl } from "@/data/backup";
 import { useLang, useFmt } from "@/i18n/context";
 import { t } from "@/i18n/config";
 import { Callout } from "@/components/ui/callout";
@@ -19,7 +20,10 @@ export function Estimativa2026() {
   const L = <T extends { pt: string; en: string }>(x: T) => t(x, lang);
   const r26 = saltoResumo["2026"];
   const r22 = saltoResumo["2022"];
-  const v = salto.versoes_1t_2026;
+  // As três versões do arquivo do TSE, com a cópia arquivada de cada uma (mesma fonte da página /backup).
+  const zip = backupItens.find((i) => i.id === "perfil2026zip")!;
+  const versoes = zip.versoes ?? [];
+  const rotulos = [e.versoesAntes, e.versoesDepois, e.versoesTerceira];
 
   const deltaBars: Bar[] = deltaPorFaixa2026.filter((r) => IDOSOS.has(r.faixa_label)).map((r) => ({ label: r.faixa_label, value: r.delta_pct, tone: "rose" }));
   const retornoBars: Bar[] = salto.retorno_abstencao["2026"]
@@ -65,16 +69,18 @@ export function Estimativa2026() {
 
       <div id="duas-versoes" className="mt-8 scroll-mt-28 rounded-3xl border border-line bg-bg-elev p-5 sm:p-7">
         <h3 className="display-md text-xl font-semibold text-fg sm:text-2xl">{L(e.versoesTitle)}</h3>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {[
-            { rot: L(e.versoesAntes), n: v.antes.comp_1t, href: v.wayback_antes, tone: "text-fg" },
-            { rot: L(e.versoesDepois), n: v.depois.comp_1t, href: v.wayback_depois, tone: "text-rose" },
-          ].map((x) => (
-            <div key={x.href} className="rounded-2xl border border-line bg-bg p-4">
-              <p className="font-mono text-[0.68rem] uppercase tracking-wider text-fg-3">{x.rot}</p>
-              <p className={`display tabular mt-1 text-2xl font-semibold sm:text-3xl ${x.tone}`}>{fmt(x.n)}</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          {versoes.map((x, i) => (
+            <div key={x.ts} className="rounded-2xl border border-line bg-bg p-4">
+              <p className="font-mono text-[0.68rem] uppercase tracking-wider text-fg-3">{L(rotulos[Math.min(i, rotulos.length - 1)])}</p>
+              <p className={`display tabular mt-1 text-2xl font-semibold ${i === versoes.length - 1 ? "text-rose" : "text-fg"}`}>{x.comp_1t ? fmt(x.comp_1t) : "—"}</p>
               <p className="text-xs text-fg-3">{L(e.versoesUnidade)}</p>
-              <a href={x.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-teal hover:underline">
+              {x.comp_2t && (
+                <p className="mt-1 text-xs text-fg-2">
+                  <span className="font-mono tabular font-semibold text-fg">{fmt(x.comp_2t)}</span> {L(e.versoesUnidade2)}
+                </p>
+              )}
+              <a href={waybackUrl(x.ts, zip.url)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-teal hover:underline">
                 {L(e.versoesLink)} <ExternalLink className="h-3 w-3" />
               </a>
             </div>

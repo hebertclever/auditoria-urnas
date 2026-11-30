@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Landmark, Lock, ScrollText, Search, UserCheck, Vote } from "lucide-react";
+import { ArrowRight, CircleHelp, Fingerprint, HeartPulse, Landmark, Lock, ScrollText, Search, UserCheck, Vote } from "lucide-react";
 import { useFmt, useLang } from "@/i18n/context";
 import { href } from "@/i18n/routes";
 import { centenarios, deltaPorFaixa2026, historicoInversao, inss, limpeza, perfilEleitorado, saltoResumo } from "@/data/cadastro";
@@ -627,6 +627,28 @@ function Rastro() {
   );
 }
 
+/* ---------- 5g. Por que a digital importa: lei, prova de vida e presenças sem digital ---------- */
+function DigitalLei() {
+  const { dict } = useLang();
+  const itens = dict.home.chance.importa.itens;
+  const icones = [Fingerprint, HeartPulse, CircleHelp];
+  const tons = ["border-teal/30 bg-teal-soft text-teal", "border-amber/30 bg-amber-soft text-amber", "border-rose/30 bg-rose-soft text-rose"];
+  return (
+    <div className="w-full max-w-[420px] space-y-3">
+      {itens.map((it, i) => {
+        const Icone = icones[i];
+        return (
+          <motion.div key={it.t} className={cn("flex items-center gap-3 rounded-2xl border p-4", tons[i])}
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.35, ease }}>
+            <Icone className="h-6 w-6 shrink-0" aria-hidden />
+            <p className="display text-lg font-semibold leading-snug">{it.t}</p>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ---------- 5f. Lupa: os centenários e os números maiores acima dos 70 ---------- */
 function Lupa() {
   const { lang } = useLang();
@@ -699,6 +721,7 @@ export const visuals: Record<string, (p: VisualProps) => React.ReactNode> = {
   "quem-paga": PayrollBars,
   biometria: BioBars,
   rastro: Rastro,
+  "digital-lei": DigitalLei,
   lupa: Lupa,
   inversao: AgeInversion,
   historico: History,

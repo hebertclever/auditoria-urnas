@@ -99,8 +99,8 @@ export const angulos = {
         id: "japao",
         t: { pt: "Seis vezes e meia o Japão", en: "Six and a half times Japan" } as L,
         b: {
-          pt: "Entre as pessoas de 80 anos ou mais, o Japão — o país mais longevo do mundo — tem 8 centenários em cada mil, e o Censo do Brasil também. A lista do TSE tem 54. Por habitante, seria quase o dobro do Japão, num país muito mais jovem.",
-          en: "Among people aged 80 or over, Japan — the longest-lived country in the world — has 8 centenarians per thousand, and Brazil's Census has 8.2. The TSE's list has 54. Per capita, it would be nearly twice Japan, in a much younger country.",
+          pt: "Entre as pessoas de 80 anos ou mais, o Japão — o país mais longevo do mundo — tem 8 centenários em cada mil, e o Censo do Brasil também. A lista do TSE tem 54. Por habitante, ficaria 67% acima do Japão — e acima de todos os sete países comparados —, num país muito mais jovem.",
+          en: "Among people aged 80 or over, Japan — the longest-lived country in the world — has 8 centenarians per thousand, and Brazil's Census has 8.2. The TSE's list has 54. Per capita, it would sit 67% above Japan — and above all seven countries compared — in a much younger country.",
         } as L,
       },
       {
@@ -331,8 +331,8 @@ export const angulos = {
         en: "On what date does the TSE calculate a voter's age in the files it publishes? The data manual does not say.",
       },
       {
-        pt: "O que mudou entre as duas versões publicadas do 1º turno de 2026, que diferem em 788 comparecimentos?",
-        en: "What changed between the two published versions of the 2026 first round, which differ by 788 turnouts?",
+        pt: "O que mudou entre as três versões publicadas do arquivo de comparecimento de 2026 — 788 presenças a menos no 1º turno na segunda; mais 10 no 1º turno e 36 no 2º na terceira — e por que nenhuma das trocas veio com nota?",
+        en: "What changed between the three published versions of the 2026 turnout file — 788 fewer turnouts in round 1 in the second; 10 more in round 1 and 36 in the runoff in the third — and why did none of the swaps come with a note?",
       },
     ] as L[],
     fecho: {

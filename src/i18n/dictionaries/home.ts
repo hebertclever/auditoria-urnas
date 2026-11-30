@@ -51,6 +51,16 @@ const pt = {
       idosos: "70 anos ou mais",
       centenarios: "centenários",
     },
+    importa: {
+      title: "Por que a digital importa",
+      itens: [
+        { t: "A lei exige a digital para pagar benefício", b: "A Lei 15.077, de dezembro de 2024, tornou o cadastro biométrico requisito para conceder, manter e renovar benefício da seguridade social. O decreto que a regulamenta aceita, para isso, a base biométrica da Identificação Civil Nacional — que está sob a responsabilidade do próprio TSE." },
+        { t: "Votar vale como prova de vida no INSS", b: "Em setembro de 2026, a Justiça Eleitoral informou que o comparecimento às urnas no 1º turno poderia ser registrado pelo INSS como prova de vida do beneficiário." },
+        { t: "E há presenças sem digital", b: "Só no 1º turno, pelo menos 399 dos 2.133 centenários registrados como presentes não têm digital cadastrada; no 2º turno, pelo menos 705 de 3.307. Pergunta ao TSE e ao INSS: essas presenças também valeram como prova de vida?" },
+      ],
+      nota: "O que diz a lei: “É requisito obrigatório para concessão, manutenção e renovação de benefícios da seguridade social documento com cadastro biométrico realizado pelo poder público” (Lei 15.077/2024, art. 1º). O parágrafo único dispensa a exigência, enquanto o poder público não oferecer condições, em localidades de difícil acesso ou por dificuldade de deslocamento por idade avançada ou estado de saúde. O Decreto 12.561/2025 (art. 2º, § 2º) aceita, em caráter transitório, as bases da carteira de motorista, da Polícia Federal e da Identificação Civil Nacional “sob a responsabilidade do Tribunal Superior Eleitoral”.",
+      fontes: ["Lei 15.077/2024, art. 1º (Planalto)", "Decreto 12.561/2025, art. 2º (Planalto)", "TRE-PR, nota de 23/09/2026: comparecimento às urnas e prova de vida"],
+    },
     nota: "Como a conta do sorteio é feita: no máximo 124.402 dos 297.977 títulos de centenários podem ser de pessoas vivas (Censo 2022, 95 anos ou mais, menos as mortes registradas pelo DATASUS até 2024). A chance de 100 títulos sorteados serem todos de pessoas vivas é menor que 1 em 10³⁷; ganhar na Mega-Sena quatro vezes seguidas, com uma aposta simples em cada concurso, é 1 em 6,3 × 10³⁰. Mesmo dando ao Censo o erro de 8,3% que o próprio IBGE mediu, continua mais difícil do que quatro vezes seguidas. Pela folha do INSS, seriam sete vezes seguidas; pelo Censo, onze.",
     sources: "TSE perfil de comparecimento e do eleitorado 2026 · IBGE Censo 2022 · DATASUS/SIM 2020–2024 · INSS benefícios ativos set/2026 e prova de vida",
     link: "Ver todos os ângulos, com as fontes",
@@ -180,6 +190,16 @@ const en: typeof pt = {
       resto: "rest of the electorate",
       idosos: "aged 70 or over",
       centenarios: "centenarians",
+    },
+    importa: {
+      title: "Why the fingerprint matters",
+      itens: [
+        { t: "The law requires a fingerprint to pay benefits", b: "Law 15.077, of December 2024, made biometric registration a requirement for granting, maintaining and renewing social-security benefits. The decree that regulates it accepts, for that purpose, the biometric database of the National Civil Identification — which is under the responsibility of the TSE itself." },
+        { t: "Voting counts as proof of life at the INSS", b: "In September 2026, the Electoral Court announced that turnout in the first round could be recorded by the INSS as the beneficiary's proof of life." },
+        { t: "And there are turnouts with no fingerprint", b: "In the first round alone, at least 399 of the 2,133 centenarians recorded as present have no fingerprint on file; in the runoff, at least 705 of 3,307. A question for the TSE and the INSS: did those turnouts also count as proof of life?" },
+      ],
+      nota: "What the law says: “A document with biometric registration carried out by the public authorities is a mandatory requirement for the granting, maintenance and renewal of social-security benefits” (Law 15.077/2024, art. 1; our translation). The sole paragraph waives the requirement, while the public authorities do not provide the means, in hard-to-reach places or where travel is difficult because of advanced age or health. Decree 12.561/2025 (art. 2, § 2) accepts, on a transitional basis, the databases of the driving licence, the Federal Police and the National Civil Identification “under the responsibility of the Superior Electoral Court”.",
+      fontes: ["Law 15.077/2024, art. 1 (Planalto)", "Decree 12.561/2025, art. 2 (Planalto)", "TRE-PR, notice of 23 Sep 2026: turnout and proof of life"],
     },
     nota: "How the draw is computed: at most 124,402 of the 297,977 centenarian registrations can belong to living people (2022 Census, aged 95 or over, minus the deaths DATASUS recorded up to 2024). The chance that 100 registrations drawn at random all belong to living people is less than 1 in 10³⁷; winning the Mega-Sena four times in a row, with a single bet in each draw, is 1 in 6.3 × 10³⁰. Even granting the Census the 8.3% error IBGE itself measured, it remains harder than four times in a row. By the INSS payroll it would be seven times in a row; by the Census, eleven.",
     sources: "TSE turnout and voter profiles 2026 · IBGE 2022 Census · DATASUS/SIM 2020–2024 · INSS active benefits Sep 2026 and proof of life",

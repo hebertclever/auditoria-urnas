@@ -94,15 +94,21 @@ export const centenarios = {
     { ano: 2023, obitos: 12_149 },
     { ano: 2024, obitos: 13_086 },
   ],
-  // Fonte: contagem oficial de cada país (Min.Saúde Japão set/2026: 107.677/123M;
-  // US Census Bureau 2020 adj.: ~106K/332M; INSEE França 2024: ~31K/68M;
-  // ISTAT Itália 2024: ~22.500/59M). Brasil: Censo 2022 e TSE 2026.
-  // Nota: o Brasil-IBGE ficar ABAIXO do Japão é esperado — Japão lidera em longevidade.
-  // O que é anômalo é o cadastro TSE: 147/100k, quase o dobro do país mais longevo do mundo.
+  // Dado oficial mais recente de cada país, lido na fonte primária em 30/11/2026 (tabela, script e cópias em
+  // governo/urnas/resultados/centenarios_paises_2026-11-30/ e fontes/centenarios_paises_2026-11-30/):
+  // Japão: Min. da Saúde, 15/09/2026, 107.677 ÷ 123,05 milhões = 87,51 (taxa oficial) · França: INSEE, 01/01/2026 (provisório),
+  // 37.000 ÷ 69.081.996 = 53,6 · Itália: ISTAT, 01/01/2025, 23.548 ÷ 58,943 milhões = 40,0 (Eurostat, mesma data: 22.652 = 38,4) ·
+  // Espanha: INE, 01/01/2026, 18.164 ÷ 49.618.622 = 36,6 · EUA: Census Bureau, estimativa de 01/07/2025, 119.182 ÷ 341.784.857 = 34,9
+  // (o Censo de 2020 contou 80.139 = 24,2) · Reino Unido: ONS, meados de 2025, 16.400 = 23,7 (taxa oficial) ·
+  // Alemanha: Eurostat/Destatis, 01/01/2025, 17.901 ÷ 83.577.140 = 21,4. Brasil: Censo 2022 e TSE 2026 sobre a população do Censo.
+  // O Censo brasileiro abaixo dos outros é o esperado; o cadastro do TSE fica acima de todos.
   internacionalPor100k: [
-    { pais: { pt: "EUA", en: "USA" } as L, valor: 32 },
-    { pais: { pt: "França", en: "France" } as L, valor: 46 },
-    { pais: { pt: "Itália", en: "Italy" } as L, valor: 38 },
+    { pais: { pt: "Alemanha", en: "Germany" } as L, valor: 21 },
+    { pais: { pt: "Reino Unido", en: "United Kingdom" } as L, valor: 24 },
+    { pais: { pt: "EUA", en: "USA" } as L, valor: 35 },
+    { pais: { pt: "Espanha", en: "Spain" } as L, valor: 37 },
+    { pais: { pt: "Itália", en: "Italy" } as L, valor: 40 },
+    { pais: { pt: "França", en: "France" } as L, valor: 54 },
     { pais: { pt: "Japão", en: "Japan" } as L, valor: 88 },
     { pais: { pt: "Brasil · Censo IBGE", en: "Brazil · IBGE Census" } as L, valor: 18.6 },
     { pais: { pt: "Brasil · cadastro TSE", en: "Brazil · TSE registry" } as L, valor: 147 },
@@ -164,6 +170,10 @@ export const centenariosPorMil80 = {
 export const centenariosRazaoJapao80 = centenariosPorMil80.tse / centenariosPorMil80.japao; // ≈ 6,5×
 
 export const centenariosRazaoJapao = por100k[por100k.length - 1].valor / por100k.find((x) => x.pais.pt === "Japão")!.valor; // ≈ 1,7×
+// Os textos dizem "67% acima do Japão" e "acima de todos os sete países"; se a tabela mudar, o build avisa.
+if (Math.round((centenariosRazaoJapao - 1) * 100) !== 67 || por100k.slice(0, -1).some((x) => x.valor >= por100k[por100k.length - 1].valor) || por100k.length !== 9) {
+  throw new Error("internacionalPor100k mudou: rever os textos da comparação entre países");
+}
 export const centenariosRazaoINSS = centenarios.tse2026Aptos100 / inss.centenariosBeneficios; // ≈ 4,1×
 export const centenariosExcedente = centenarios.tse2026Aptos100 - centenarios.censo2022; // 260.163
 export const centenariosPctFantasma = centenariosExcedente / centenarios.tse2026Aptos100; // ≈ 0,87

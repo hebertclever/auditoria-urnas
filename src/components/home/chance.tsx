@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleHelp, Fingerprint, HeartPulse } from "lucide-react";
 import { Section, Eyebrow, Heading } from "@/components/ui/section";
 import { SourceTag } from "@/components/ui/source-tag";
 import { Reveal, Stagger, staggerItem } from "@/components/ui/reveal";
@@ -11,6 +11,14 @@ import { useLang } from "@/i18n/context";
 import { href } from "@/i18n/routes";
 import { chance } from "@/data/chance";
 import { cn } from "@/lib/utils";
+
+// Lei 15.077/2024 e Decreto 12.561/2025 (Planalto) e nota do TRE-PR de 23/09/2026 — cópias do Internet Archive.
+const FONTES_DIGITAL = [
+  "https://web.archive.org/web/20261123155701/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15077.htm",
+  "https://web.archive.org/web/20261124072741/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12561.htm",
+  "https://web.archive.org/web/20260926184747/https://www.tre-pr.jus.br/comunicacao/noticias/2026/Setembro/comparecimento-as-urnas-vale-como-prova-de-vida-para-o-inss",
+];
+const ICONES_DIGITAL = [Fingerprint, HeartPulse, CircleHelp];
 
 function Cartao({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
   return (
@@ -73,6 +81,31 @@ export function Chance() {
           </div>
         </Cartao>
       </Stagger>
+      <Reveal delay={0.05}>
+        <div className="mt-4 rounded-3xl border border-amber/30 bg-amber-soft p-5 sm:p-6">
+          <h3 className="display-md text-xl font-semibold text-fg">{c.importa.title}</h3>
+          <ol className="mt-4 grid gap-4 lg:grid-cols-3">
+            {c.importa.itens.map((it, i) => {
+              const Icone = ICONES_DIGITAL[i];
+              return (
+                <li key={it.t} className="flex gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-elev text-amber"><Icone className="h-4.5 w-4.5" aria-hidden /></span>
+                  <div className="min-w-0">
+                    <p className="font-semibold leading-snug text-fg">{it.t}</p>
+                    <p className="mt-1 text-[0.92rem] leading-relaxed text-fg-2">{it.b}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-4 text-xs leading-relaxed text-fg-3">{c.importa.nota}</p>
+          <div className="mt-3 flex flex-col gap-1.5">
+            {c.importa.fontes.map((f, i) => (
+              <SourceTag key={f} tier="T0" source={f} href={FONTES_DIGITAL[i]} />
+            ))}
+          </div>
+        </div>
+      </Reveal>
       <Reveal delay={0.05}>
         <p className="mt-6 max-w-4xl text-xs leading-relaxed text-fg-3">{c.nota}</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
